@@ -152,9 +152,12 @@ and yours at step 8.
 - **A change that leaves an existing assertion unable to FAIL is a wrong fix.** Find the fix that
   leaves it live. "It is dead now, but I will keep it as documentation" is the signal to change
   approach, not to add a comment.
-- **Every expected value in the set has a source the reviewer can name.** One that a mutation of
-  the subject would move is a tautology, the fifth of the "Five ways" above, and step 4 is where it
-  is caught by reading: there is no implementation to mutate yet.
+- **Every expected value in the set has a source the reviewer can name, and so has every input
+  another program produces**: that program run, or its output recorded from the real program, as
+  the oracle is - never its words written from memory, which pin the one rendering the author
+  already knew while the next version, locale or configuration renders another. One expected
+  value that a mutation of the subject would move is a tautology, the fifth of the "Five ways"
+  above, and step 4 is where it is caught by reading: there is no implementation to mutate yet.
 - **A test that reaches past the surface the spec describes pins shape, not behaviour** - a private
   helper called directly, an internal mocked as if it were a collaborator, one test per internal
   step. It forces the next design to be shallow. Return it to the author with the gap stated in spec
