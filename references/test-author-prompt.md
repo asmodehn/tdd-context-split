@@ -41,7 +41,9 @@ RETURN a test set, not prose. For each test:
 
   - the test name
   - the fixtures it needs, preferring fixtures and mixins that already exist in this codebase
-    over anything new
+    over anything new, and for each input another program produces, where it comes from: that
+    program run by the test, or its output recorded from the real program - never written from
+    memory
   - the assertion as it stands TODAY (so we can confirm the test reaches the code path), and
     the assertion it must become
   - its docstring: the clauses of the spec it covers, as Given / When / Then - including the
