@@ -87,6 +87,36 @@ Every step is kept; what changes is the artifact each one works on:
 Say in the result that the checks were run by hand and are not in the tree, so the next change to
 the code knows nothing guards it.
 
+## Normal use and defensive tests
+
+Behaviour that is documented is the expected user behaviour; behaviour that is not is exceptional.
+There is also undocumented but standard, common-sense, accepted behaviour: a program should not
+crash, a web server should not answer 500, errors should not be silent. Defensive behaviour is what
+is neither a documented user flow nor a commonly accepted rule. That line can be blurry.
+
+- **A normal-use test exercises a user flow the project's user-facing documentation describes**:
+  what its users read - a tool's help and manual, a service's user and API documentation. A
+  project that writes its own definition of normal use decides by that one. **A defensive test is
+  any other**, kept in case something goes wrong.
+- **The input decides, never the outcome.** The commonly accepted rules hold on every input. The
+  split decides where a test runs and how it is documented, never whether the behaviour is owed:
+  a test of a commonly accepted rule on an input no document describes is a defensive test.
+- **The blurry line moves only by documentation.** An input ordinary use produces but no document
+  names - a reader closing the pipe early, an interrupted run, a missing dependency - stays
+  defensive until a line of the documentation names it. Writing that line is the owner's decision,
+  once for every test of that input, never a call made per test.
+- **Local runs - step 0's baseline, the suite, the kill maps - leave the defensive tests out**,
+  except those the change adds or edits. The full run - every test, in the project's continuous
+  integration or, with none, in one run that includes them - reads them after the last edit, before
+  the change is declared done; a red among them is pre-existing when the same run on the base shows
+  it.
+- **Two roles serve them, which a project may give to one construct**: a marker the test runner
+  selects on, so a local run can leave defensive tests out; and the generic rules, each a
+  Given/When/Then stated once in the docstring of the unit the defensive tests share - a class, a
+  base, a module. Each row of a defensive test is an instance of one of those rules, or the test
+  states its own clauses (`references/spec-format.md`). A test holding both kinds splits by kind,
+  and a unit stating generic rules holds no normal-use test.
+
 ## Entering from a review
 
 A review finding is an entry point, whoever's review it was. Its claim - what fails, in which
@@ -122,8 +152,9 @@ Nine steps. The order is the mechanism; a step done early leaks the plan.
 
 ### 0. Baseline
 
-Run the suite and the QA checks BEFORE the first edit. That is what makes "this failure is
-pre-existing" provable later, and it stops a pre-existing red masking your own.
+Run the suite (its local scope: "Normal use and defensive tests") and the QA checks BEFORE the
+first edit. That is what makes "this failure is pre-existing" provable later, and it stops a
+pre-existing red masking your own.
 
 ### 1. Orient - and do not design
 
@@ -188,7 +219,8 @@ carried in that row - so the set grows by what is new and nothing else. A search
 tests is blind to this, and so is a search for identical outcomes: a refusal and an acceptance of
 the same interface are two rows of one test. **Fold this one at the second test:** extending the
 existing test adds an input rather than inventing anything shared, so it is a duplicate, not a
-similar case, and the Rule of Three does not defer it.
+similar case, and the Rule of Three does not defer it. Only a test of the same kind, normal-use
+or defensive, is a copy.
 
 **A gate that keeps finding new inputs is reporting on the design, not on the set.** When the
 redispatch for one gap comes back and the next pass names an input the spec never listed - another
@@ -256,7 +288,7 @@ deep module of its own: give it an interface and a spec, and test it there.
 
 ### 8. Green, then mutation-prove
 
-Full suite green is the floor, not the proof.
+The local suite green is the floor, not the proof.
 
 **Then consolidate, before the proof.** Gated, red for the predicted reason and now green, the tests
 are the net that makes restructuring safe, so this is the moment to use it. Working with agents
@@ -277,10 +309,10 @@ extraction makes a test harder to read than the copies, keep the copies.
    already makes, under the four-part test above. No test is edited in this pass: they pin the
    interface, and a consolidation that needs them changed has changed it.
 2. **The tests.** Fold the duplicates in the tests the change touches - step 4's copies, siblings
-   differing only by data, a helper duplicated across classes - into the existing test, under the
-   same four-part test and the explicitness limit above. The test author does it, redispatched as
-   in step 4, and the gate checks that no assertion was lost: you do not edit the tests, here
-   either.
+   differing only by data, a helper duplicated across classes - into the existing test of the same
+   kind, under the same four-part test and the explicitness limit above. The test author does it,
+   redispatched as in step 4, and the gate checks that no assertion was lost: you do not edit the
+   tests, here either.
 3. **The mutations.** Re-anchor the rows written against the code before passes 1 and 2, drop the
    rows whose code is gone, and drop a broader row only once the suite run under each row alone has
    shown that every test failing under the narrower fails under the broader too - never on a

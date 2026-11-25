@@ -35,7 +35,9 @@ moment you edit in response to it.
 ## Green
 
 - **State which command produced the green and what it SELECTED.** "The suite passes" is not a
-  result; "these labels passed, and here is the count" is.
+  result; "these labels passed, and here is the count" is. A local run states that it left the
+  defensive tests out (`SKILL.md`, "Normal use and defensive tests"); their result is the tally of
+  the run that ran them, a continuous-integration job's like any other.
 - **A module's ALONE run is the reference for its red or green.** Selections interfere; a count that
   looks plausible can be hundreds short of the real one, and plausible is not a check.
 - **Removing something does not make its tests fail.** In a dynamic language the attribute still
@@ -65,15 +67,17 @@ Red-first proves a test MOVES. Mutation proof is what shows it CONSTRAINS.
   spec is short. Coverage says a line ran, never that anything checked it, so it bounds mutation
   proof and never replaces it. A tool can misattribute lines, so check a gap against a line known to
   run before believing it; where no tool measures the language, say so - the gap is reported, never
-  assumed covered.
+  assumed covered. A line only defensive tests run reads as a gap in a local run: triage it only
+  after a run that includes them.
 - **One source file per kill map, and only the tests that exercise it.** A mutant runs the test
   module for that file, or the tests a coverage pass taken with the baseline run credits with the
   mutated line - never a stored map, which goes stale silently, and never the whole suite once per
   mutant. A change touching several files gets one map per file, in turn. That selection runs green
   against the unmutated source first, since run alone it can fail for reasons the full suite hides,
   and every such failure would read as a kill. A narrowed run can also miss a test and report a
-  false survivor: re-run a survivor once against the full suite before triaging it. The full suite
-  runs once, as step 8's floor.
+  false survivor: re-run a survivor once against the local suite plus the defensive tests that
+  exercise its file before triaging it. The local suite runs once in full, as step 8's floor. A
+  mutant's selection holds, locally, no defensive test the change did not add or edit.
 - **Compile the mutated source before running it.** A mutation that is syntactically invalid kills
   every test for the wrong reason, and every label "dies" identically. Report it as broken rather
   than as a verdict, and move on. This makes the whole class of false kills impossible rather than
@@ -135,17 +139,25 @@ and yours at step 8.
   - **`fold`:** the added test's input becomes one more row - a subtest, a parameter, an entry in
     the loop - of the existing test, and the added test is deleted. The author does it, not you.
   - **`keep: <setup the existing test cannot take>`** is allowed only when the new row needs a
-    setup that cannot be scoped to the row: a different base class or test runner, or a fixture
-    whose presence changes the outcome of the rows already there. A settings override is not
-    one: it can be applied inside the row. The cell names that setup. Every other
-    reason is a `fold`: a different expected outcome (a refusal beside acceptances), a different
-    code path reached, "clearer", "the spec lists both".
+    setup that cannot be scoped to the row: a different base class or test runner, a fixture
+    whose presence changes the outcome of the rows already there, or the other kind - a defensive
+    row beside normal-use ones. A settings override is not one: it can be applied inside the row.
+    The cell names that setup. Every other reason is a `fold`: a different expected outcome (a
+    refusal beside acceptances), a different code path reached, "clearer", "the spec lists both".
   - **`none: searched <files>`** lists the files searched, so the next reader can repeat the
     search. An empty cell means the search was not done: the verdict is incomplete.
 
 - **Every test the set adds or edits has a Given/When/Then docstring stating the clauses it pins**
   (`spec-format.md`, "The spec outlives the change as the tests' docstrings"). A missing one, or
-  one naming a clause the test does not assert, goes back to the author.
+  one naming a clause the test does not assert, goes back to the author. A defensive test may
+  carry none instead, when it sits in a unit whose docstring states generic rules and each of its
+  rows is an instance of one of them: the gate names that rule per row and checks the row's
+  assertions against the rule's Then.
+- **Every test the set adds or edits is classed normal-use or defensive on evidence** (`SKILL.md`,
+  "Normal use and defensive tests"): the author proposes the class, and the gate records, per test,
+  the documentation passage describing its input, or the project's definition of normal use it
+  meets, for a normal-use test, or `none: searched <documents>` for a defensive one. A defensive
+  test lacking the runner's marker goes back to the author.
 - **Test code is code.** Same review as production for structure, duplication and dead paths. The
   tradeoffs resolve differently in one place: explicitness beats DRY, so keep the assertion visible
   rather than generated.

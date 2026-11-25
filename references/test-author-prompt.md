@@ -31,11 +31,16 @@ ORIENT FIRST, by reading - in full, not skimmed:
 
 HOW TO RUN TESTS HERE: <the project's test command, and any constraint on it>
 
+DEFENSIVE TESTS HERE: a test is DEFENSIVE when no user-facing documentation describes its input,
+NORMAL USE otherwise (or by the project's own definition of normal use: <it, or none>). The
+runner's marker for defensive tests: <the project's>. Units whose docstring states generic rules as
+Given / When / Then: <list them, or none yet>
+
 ADD ROWS, NOT TESTS: for each interface a test of yours would call (the function directly, the
 endpoint through the test client, the page through the browser), search the test files for that
-name first. Where an existing test calls it, add your input there as one more row, its expected
-outcome carried in the row - whatever that outcome is. Write a new test only for an interface no
-existing test calls, and name the files you searched.
+name first. Where an existing test of the same kind calls it, add your input there as one more
+row, its expected outcome carried in the row - whatever that outcome is. Write a new test only for
+an interface no existing test of that kind calls, and name the files you searched.
 
 RETURN a test set, not prose. For each test:
 
@@ -46,10 +51,15 @@ RETURN a test set, not prose. For each test:
     memory
   - the assertion as it stands TODAY (so we can confirm the test reaches the code path), and
     the assertion it must become
-  - its docstring: the clauses of the spec it covers, as Given / When / Then - including the
-    retained-behaviour clauses, which are not optional. A test you extend with a row gets one
-    too; its Given and When then name the kind of input its rows hold, and any
-    prose docstring it had stays below them where it says why the test exists
+  - its docstring, unless its kind below waives it: the clauses of the spec it covers, as
+    Given / When / Then - including the retained-behaviour clauses, which are not optional. A test
+    you extend with a row gets one too; its Given and When then name the kind of input its rows
+    hold, and any prose docstring it had stays below them where it says why the test exists
+  - its kind: NORMAL USE, quoting the user-facing documentation that describes its input, or
+    DEFENSIVE, naming the documents you searched. A defensive test carries the marker; when it
+    sits in one of the units above and each of its rows is an instance of one of their rules, name
+    the rule per row and give it no docstring of its own. Keep the two kinds in separate tests,
+    and normal-use tests out of those units
   - the MUTATION that must kill it: the obvious wrong implementation which, if written, this
     test must fail against
   - where its expected value comes from: a literal from the spec, or a measurement of the real

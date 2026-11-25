@@ -45,6 +45,10 @@ def test_member_of_another_workspace_cannot_read_settings(self):
 - **An existing test gets its clauses when a change edits it.** A prose docstring it already has
   stays below the clauses wherever it explains why the test exists; what only restates them
   goes. Converting tests nobody is editing is a change of its own, never part of another.
+- **A defensive test carries no clauses of its own when each of its rows is an instance of a
+  generic rule** stated in the docstring of the unit it shares with other defensive tests
+  (`SKILL.md`, "Normal use and defensive tests"). One whose outcome no such rule states carries
+  its own, as above.
 
 ## The discriminator
 
