@@ -40,7 +40,10 @@ ADD ROWS, NOT TESTS: for each interface a test of yours would call (the function
 endpoint through the test client, the page through the browser), search the test files for that
 name first. Where an existing test of the same kind calls it, add your input there as one more
 row, its expected outcome carried in the row - whatever that outcome is. Write a new test only for
-an interface no existing test of that kind calls, and name the files you searched.
+an interface no existing test of that kind calls, and name the files you searched. Tests taken
+from upstream: <the project this one follows, and the test files or tests taken from it, or none>.
+They keep upstream's body: add no row to one, and count it as no existing test here. A test you
+bring in from upstream comes whole, under upstream's name.
 
 RETURN a test set, not prose. For each test:
 
