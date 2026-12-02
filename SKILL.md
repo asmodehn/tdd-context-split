@@ -117,6 +117,19 @@ is neither a documented user flow nor a commonly accepted rule. That line can be
   states its own clauses (`references/spec-format.md`). A test holding both kinds splits by kind,
   and a unit stating generic rules holds no normal-use test.
 
+## Code and tests taken from upstream
+
+Upstream is a project this one follows and takes code from: the project it forks, extends or
+vendors code from. A project with no upstream skips this section.
+
+**What is taken from upstream keeps upstream's structure by default, its tests included**: the
+same names, layout and bodies, so upstream's later fixes apply here as patches and this project's
+go back upstream the same way. This never blocks fixing a flaw in upstream's design: the
+structure may change, and the comment or docstring at the site that differs says how it differs
+and names the flaw. A fold, a shorter body or a cleaner shape is no reason, so those sites follow
+upstream. A test's docstring is its description, not its structure: a test taken from upstream
+may gain one and still follow upstream.
+
 ## Entering from a review
 
 A review finding is an entry point, whoever's review it was. Its claim - what fails, in which
@@ -220,7 +233,9 @@ tests is blind to this, and so is a search for identical outcomes: a refusal and
 the same interface are two rows of one test. **Fold this one at the second test:** extending the
 existing test adds an input rather than inventing anything shared, so it is a duplicate, not a
 similar case, and the Rule of Three does not defer it. Only a test of the same kind, normal-use
-or defensive, is a copy.
+or defensive, is a copy. A test taken from upstream ("Code and tests taken from upstream"),
+added, is no copy; existing, it is never the test extended, and the input goes to a test of the
+project's own.
 
 **A gate that keeps finding new inputs is reporting on the design, not on the set.** When the
 redispatch for one gap comes back and the next pass names an input the spec never listed - another
@@ -264,7 +279,8 @@ the CURRENT behaviour was right.
 
 ### 7. NOW design the implementation
 
-Only here. Everything before this point had to stay clean.
+Only here. Everything before this point had to stay clean. Code taken from upstream keeps
+upstream's structure ("Code and tests taken from upstream"); what follows shapes the project's own.
 
 **Favour a deep module** - a function, class or package whose interface is small next to what it
 does. Tests pin visible behaviour, not the implementation, so the test set is sized by the
@@ -302,7 +318,8 @@ all four of these are the same:** what they do; the types they use, where the la
 they exist. If any one differs, the two are only similar: leave them, and when a third similar
 case appears, extract what all three share. **In the tests, explicitness wins:** a shared helper
 or fixture must leave each test showing its own input, action and assertion at a glance - if the
-extraction makes a test harder to read than the copies, keep the copies.
+extraction makes a test harder to read than the copies, keep the copies. Passes 1 and 2 never
+fold what is taken from upstream ("Code and tests taken from upstream").
 
 1. **The production code.** Fold into one every duplicate the change added or found in the code it
    touches: two helpers doing the same work, two branches with the same body, a check a sibling
