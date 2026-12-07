@@ -40,11 +40,16 @@ ADD ROWS, NOT TESTS: for each interface a test of yours would call (the function
 endpoint through the test client, the page through the browser), search the test files for that
 name first. Where an existing test of the same kind calls it for an outcome of the same type as
 yours, add your input there as one more row, its expected value carried in the row. An outcome's
-type is the class of the value returned or the exception raised; through a status, an exit code
+type is the class the caller is told for the value returned or the exception raised: the one the
+interface documents or annotates, else the one the SPEC's Then states, each class stated its own
+type (a subclass returned or raised under a stated class and not stated itself is a value of it;
+where neither states one, still return the test and list its type under what you could not pin,
+never reading it from the code or another test); through a status, an exit code
 or printed output, the one it would have as a typed return: a refusal of invalid input and a
 refusal for a missing permission, answered by two codes, are two types; refusals answered by one
-code, naming different causes, are one; a verdict, printed allow or deny, is one. Write a new test
-only for an interface and outcome type no existing test of that kind pins, and name the files you
+code, naming different causes, are one; a verdict, allow or deny, printed
+or as two exit codes, is one. Write a new test only for an interface and outcome type no existing
+test of that kind pins, and name the files you
 searched. Tests taken
 from upstream: <the project this one follows, and the test files or tests taken from it, or none>.
 They keep upstream's body: add no row to one, and count it as no existing test here. A test you

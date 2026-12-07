@@ -129,9 +129,9 @@ and yours at step 8.
 - **Every added test gets a row in the consolidation table, and the gate fills every cell.** The
   table is part of the gate's verdict at step 4, one row per test the set adds:
 
-  | Added test                | Existing test checked (same interface)                 | Verdict                                                  |
-  | ------------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
-  | `<module>.<Class>.<test>` | `<module>.<Class>.<test>`, or `none: searched <files>` | `fold`, or `keep: <setup the existing test cannot take>` |
+  | Added test                | Existing test checked (same interface)                 | Verdict                                                                                     |
+  | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+  | `<module>.<Class>.<test>` | `<module>.<Class>.<test>`, or `none: searched <files>` | `fold`, `keep: <setup the existing test cannot take>`, `new`, or `send back: type unstated` |
   - **Where to search:** the other tests of the returned set, and the existing test tree: for each
     interface the added test calls (the function, the endpoint, the page), search the test files
     for that name and read every test that calls it. A test matches when it calls the same
@@ -150,7 +150,11 @@ and yours at step 8.
     other reason is a `fold`: another value of the same type (a second message of one refusal), a
     different code path reached, "clearer", "the spec lists both".
   - **`none: searched <files>`** lists the files searched, so the next reader can repeat the
-    search. An empty cell means the search was not done: the verdict is incomplete.
+    search. An empty cell means the search was not done: the verdict is incomplete. A `none` row's
+    verdict is **`new`**: nothing to fold into, the added test stays a test of its own.
+  - **`send back: type unstated`** is the verdict when a match's outcome type is stated neither by
+    the interface nor by the spec's Then (`SKILL.md`, step 4): the spec's writer states it, and the
+    set is redispatched.
 
 - **Every test the set adds or edits has a Given/When/Then docstring stating the clauses it pins**
   (`spec-format.md`, "The spec outlives the change as the tests' docstrings"). A missing one, or
