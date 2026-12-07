@@ -135,18 +135,20 @@ and yours at step 8.
   - **Where to search:** the other tests of the returned set, and the existing test tree: for each
     interface the added test calls (the function, the endpoint, the page), search the test files
     for that name and read every test that calls it. A test matches when it calls the same
-    interface, whatever its input and whatever its expected outcome (`SKILL.md`, step 4). A test
-    taken from upstream is no match: search on (`SKILL.md`, "Code and tests taken from upstream").
+    interface, whatever its input; one pinning another outcome type is a match recorded as
+    `keep: another outcome type` (`SKILL.md`, step 4). A test taken from upstream is no match:
+    search on (`SKILL.md`, "Code and tests taken from upstream").
   - **`fold`:** the added test's input becomes one more row - a subtest, a parameter, an entry in
     the loop - of the existing test, and the added test is deleted. The author does it, not you.
   - **`keep: <setup the existing test cannot take>`** is allowed only when the new row needs a
     setup that cannot be scoped to the row: a different base class or test runner, a fixture
     whose presence changes the outcome of the rows already there, or the other kind - a defensive
     row beside normal-use ones. A settings override is not one: it can be applied inside the row.
-    The cell names that setup. **`keep: taken from upstream`** is the one other `keep`, for an
-    added test that is itself taken from upstream (`SKILL.md`, "Code and tests taken from
-    upstream"). Every other reason is a `fold`: a different expected outcome (a refusal beside
-    acceptances), a different code path reached, "clearer", "the spec lists both".
+    The cell names that setup. **`keep: another outcome type`** is one other `keep`, naming the
+    two types (`SKILL.md`, step 4). **`keep: taken from upstream`** is the last, for an added test
+    that is itself taken from upstream (`SKILL.md`, "Code and tests taken from upstream"). Every
+    other reason is a `fold`: another value of the same type (a second message of one refusal), a
+    different code path reached, "clearer", "the spec lists both".
   - **`none: searched <files>`** lists the files searched, so the next reader can repeat the
     search. An empty cell means the search was not done: the verdict is incomplete.
 

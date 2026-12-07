@@ -38,9 +38,14 @@ Given / When / Then: <list them, or none yet>
 
 ADD ROWS, NOT TESTS: for each interface a test of yours would call (the function directly, the
 endpoint through the test client, the page through the browser), search the test files for that
-name first. Where an existing test of the same kind calls it, add your input there as one more
-row, its expected outcome carried in the row - whatever that outcome is. Write a new test only for
-an interface no existing test of that kind calls, and name the files you searched. Tests taken
+name first. Where an existing test of the same kind calls it for an outcome of the same type as
+yours, add your input there as one more row, its expected value carried in the row. An outcome's
+type is the class of the value returned or the exception raised; through a status, an exit code
+or printed output, the one it would have as a typed return: a refusal of invalid input and a
+refusal for a missing permission, answered by two codes, are two types; refusals answered by one
+code, naming different causes, are one; a verdict, printed allow or deny, is one. Write a new test
+only for an interface and outcome type no existing test of that kind pins, and name the files you
+searched. Tests taken
 from upstream: <the project this one follows, and the test files or tests taken from it, or none>.
 They keep upstream's body: add no row to one, and count it as no existing test here. A test you
 bring in from upstream comes whole, under upstream's name.
