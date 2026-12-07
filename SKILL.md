@@ -220,22 +220,36 @@ author - its context is still clean, and it can be continued rather than started
 gap in spec terms: observable, no layer named. Transcribe what comes back. Patching the set yourself
 is the same leak as editing it in step 5, one step earlier.
 
-**A returned test that calls an interface another test already calls is a copy**, whatever its
-input and whatever its expected outcome - another test in the returned set or one already in the
+**A returned test that calls an interface another test already calls, for an outcome of the same
+type, is a copy**, whatever its input - another test in the returned set or one already in the
 suite. The interface is what the test calls, and how: the function called directly, the endpoint
 through the test client, the page through the browser - a browser test and a test-client test of
-one page are two interfaces. The gate judges only the tests the set adds; the existing suite's own
-copies are folded by a review, not by this gate. The gate sends
+one page are two interfaces. An outcome's type is the one its caller is told: the class of the
+value returned or of the exception raised that the interface documents or annotates, or failing
+that the spec's Then states, each class stated (a subclass too) and each member of a union its own
+type; a subclass returned or raised under one stated class and not stated itself is a value of
+that type. Where neither states a type, never take the class the code happens to raise: the author
+returns the test with its type listed as not pinned, the gate's verdict is
+`send back: type unstated`, and the spec's writer states the type in its Then, by a class that
+already exists (`references/spec-format.md`, "The discriminator"), before the set is redispatched.
+Where the
+outcome travels untyped - a status code, an exit code, printed output - its type is the one it
+would have as a typed return, the value returned or the exception raised: a refusal of invalid
+input and a refusal for a missing permission, answered by two codes, are two types; refusals
+answered by one code, naming different causes, are one; a verdict, allow or deny,
+printed or as two exit codes, is one, as a returned boolean would be. The gate
+judges only the tests the set adds; the existing
+suite's own copies are folded by a review, not by this gate. The gate sends
 it back and the author extends the existing test instead: the new input becomes one more row, and
-its expected outcome (the value returned, the status, the refusal raised, the output rendered) is
-carried in that row - so the set grows by what is new and nothing else. A search for identical
-tests is blind to this, and so is a search for identical outcomes: a refusal and an acceptance of
-the same interface are two rows of one test. **Fold this one at the second test:** extending the
-existing test adds an input rather than inventing anything shared, so it is a duplicate, not a
-similar case, and the Rule of Three does not defer it. Only a test of the same kind, normal-use
-or defensive, is a copy. A test taken from upstream ("Code and tests taken from upstream"),
-added, is no copy; existing, it is never the test extended, and the input goes to a test of the
-project's own.
+its expected value (the value returned, the message, the output rendered) is carried in that row -
+so the set grows by what is new and nothing else. A search for identical tests is blind to this,
+and so is a search for identical values: two values of one type are two rows of one test, and
+outcomes of two types are two tests, never two rows of one. **Fold this one at the second
+test:** extending the existing test adds an input rather than inventing anything shared, so it is
+a duplicate, not a similar case, and the Rule of Three does not defer it. Only a test of the same
+kind, normal-use or defensive, is a copy. A test taken from upstream
+("Code and tests taken from upstream"), added, is no copy; existing, it is never the test
+extended, and the input goes to a test of the project's own.
 
 **A gate that keeps finding new inputs is reporting on the design, not on the set.** When the
 redispatch for one gap comes back and the next pass names an input the spec never listed - another
@@ -289,10 +303,10 @@ split shallow, where each internal step gets a test of its own. And the test set
 that interface, and step 5 forbids you to edit those tests. Behind a small surface a later
 implementation change needs no edit to them; behind a shallow one each change forces an edit to
 them, and that is the leak this skill exists to close. Expose nothing the spec does not need. A
-behaviour is a distinct outcome - what the interface returns, the exceptions it raises, the
-refusals it states - and typed outcomes, an exception type per refusal, make their count readable
-from the interface: that count bounds the values of the expected-outcome column in the interface's
-one test, never the number of tests (step 4).
+behaviour is an outcome of a distinct type - the class its caller is told, as step 4 defines it -
+and typed outcomes, an exception type per refusal, make their count
+readable from the interface: that count is the number of the interface's tests, one per type, the
+values of each type being that test's rows (step 4).
 
 Fewer tests is not less proof: step 8 still mutates the implementation and must kill each mutant
 THROUGH the interface. A survivor is triaged in this order. First, look for an interface input that
@@ -327,9 +341,9 @@ fold what is taken from upstream ("Code and tests taken from upstream").
    interface, and a consolidation that needs them changed has changed it.
 2. **The tests.** Fold the duplicates in the tests the change touches - step 4's copies, siblings
    differing only by data, a helper duplicated across classes - into the existing test of the same
-   kind, under the same four-part test and the explicitness limit above. The test author does it,
-   redispatched as in step 4, and the gate checks that no assertion was lost: you do not edit the
-   tests, here either.
+   kind and outcome type, under the same four-part test and the explicitness limit above. The test
+   author does it, redispatched as in step 4, and the gate checks that no assertion was lost: you
+   do not edit the tests, here either.
 3. **The mutations.** Re-anchor the rows written against the code before passes 1 and 2, drop the
    rows whose code is gone, and drop a broader row only once the suite run under each row alone has
    shown that every test failing under the narrower fails under the broader too - never on a

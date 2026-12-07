@@ -38,10 +38,10 @@ def test_member_of_another_workspace_cannot_read_settings(self):
 - **One test, its own clauses.** The retained-behaviour `And` is required of the spec, not of each
   docstring: the test that pins the retained behaviour states it as its own `Then`, as the one
   above does for the first `And` of the worked example below.
-- **A test whose rows each carry their own expected outcome** - subtests, parameters, entries in a
-  loop - says in its `Given` and `When` what kind of input the rows hold, and in its `Then` that
-  each row gets the outcome it states. Its rows never become separate tests to get a docstring
-  each.
+- **A test whose rows each carry their own expected value** - subtests, parameters, entries in a
+  loop, all of one outcome type (`SKILL.md`, step 4) - says in its `Given` and `When` what kind of
+  input the rows hold, and in its `Then` that each row gets the value it states. Its rows never
+  become separate tests to get a docstring each.
 - **An existing test gets its clauses when a change edits it.** A prose docstring it already has
   stays below the clauses wherever it explains why the test exists; what only restates them
   goes. Converting tests nobody is editing is a change of its own, never part of another.
